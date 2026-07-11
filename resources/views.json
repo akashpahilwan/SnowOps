@@ -1,0 +1,13 @@
+{
+  "views": {
+    "dev_db__analytics__vw_employee_summary": {
+      "database": "DEV_DB",
+      "schema": "ANALYTICS",
+      "name": "VW_EMPLOYEE_SUMMARY",
+      "schema_path": "dev_db__analytics__vw_employee_summary.sql",
+      "is_secure": false,
+      "is_active": true
+    }
+  },
+  "m_views": {}
+}

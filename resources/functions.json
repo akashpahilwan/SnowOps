@@ -1,0 +1,20 @@
+{
+  "p_functions": {
+    "dev_db__raw__udf_mask_email": {
+      "database": "DEV_DB",
+      "schema": "RAW",
+      "name": "UDF_MASK_EMAIL",
+      "schema_path": "dev_db__raw__udf_mask_email.py",
+      "language": "PYTHON",
+      "comment": "Masks email address for non-prod environments",
+      "return_type": "VARCHAR",
+      "runtime_version": "3.8",
+      "handler": "mask_email",
+      "packages": [],
+      "arguments": [
+        { "name": "EMAIL", "type": "VARCHAR" }
+      ],
+      "is_active": true
+    }
+  }
+}

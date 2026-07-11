@@ -1,0 +1,17 @@
+{
+  "tasks": {
+    "dev_db__analytics__refresh_employee_summary": {
+      "database": "DEV_DB",
+      "schema": "ANALYTICS",
+      "name": "REFRESH_EMPLOYEE_SUMMARY",
+      "version": 1,
+      "schedule": "USING CRON 0 6 * * 1-5 America/New_York",
+      "warehouse": "DEV_WH",
+      "path": "dev_db__analytics__refresh_employee_summary.sql",
+      "suspend_dev": false,
+      "suspend_qa": false,
+      "suspend_prod": false,
+      "is_active": true
+    }
+  }
+}

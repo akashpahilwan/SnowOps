@@ -1,0 +1,21 @@
+{
+  "procedures": {
+    "dev_db__raw__load_employees": {
+      "database": "DEV_DB",
+      "schema": "RAW",
+      "name": "LOAD_EMPLOYEES",
+      "schema_path": "dev_db__raw__load_employees.sql",
+      "language": "SQL",
+      "comment": "Loads employees from staging into RAW schema",
+      "return_type": "VARCHAR",
+      "execute_as": "CALLER",
+      "packages": [],
+      "runtime_version": "3.8",
+      "handler": "",
+      "arguments": [
+        { "name": "LOAD_DATE", "type": "DATE" }
+      ],
+      "is_active": true
+    }
+  }
+}

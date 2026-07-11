@@ -1,0 +1,22 @@
+{
+  "tables": {
+    "dev_db__raw__employees": {
+      "database": "DEV_DB",
+      "schema": "RAW",
+      "name": "EMPLOYEES",
+      "schema_path": "dev_db__raw__employees.json",
+      "comment": "Raw employee data loaded from source",
+      "change_tracking": false,
+      "is_active": true
+    },
+    "dev_db__analytics__dim_employees": {
+      "database": "DEV_DB",
+      "schema": "ANALYTICS",
+      "name": "DIM_EMPLOYEES",
+      "schema_path": "dev_db__analytics__dim_employees.json",
+      "comment": "Employee dimension table",
+      "change_tracking": false,
+      "is_active": true
+    }
+  }
+}

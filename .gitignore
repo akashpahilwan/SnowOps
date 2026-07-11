@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+.env
+*.auto.tfvars
+crash.log
+override.tf
+override.tf.json
