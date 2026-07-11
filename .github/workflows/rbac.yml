@@ -11,6 +11,9 @@ on:
       - terraform/rbac/**            # Terraform changed
   workflow_dispatch:
 
+permissions:
+  contents: write   # the commit-manifests step pushes regenerated JSON back to the branch
+
 jobs:
   sync-and-deploy:
     name: Sync Config → Terraform Apply
@@ -47,7 +50,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add resources/infrastructure/
-          git diff --cached --quiet || git commit -m "chore: sync infrastructure manifests from config"
+          git diff --cached --quiet || git commit -m "chore: sync infrastructure manifests from config [skip ci]"
           git push
 
       - name: Setup Terraform

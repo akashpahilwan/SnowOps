@@ -8,6 +8,7 @@ on:
       - main.tf
       - local.tf
       - variables.tf
+  workflow_dispatch:   # allow manual deploys / validation on any branch
 
 jobs:
   deploy:
