@@ -14,73 +14,55 @@ jobs:
     name: Terraform + Tasks
     runs-on: ubuntu-latest
 
+    # Maps branch → GitHub environment: dev → dev, qa → qa, main → prod.
+    # Secrets and vars below resolve per environment.
+    environment: ${{ github.ref_name == 'main' && 'prod' || github.ref_name }}
+
+    # One env block feeds both tools:
+    #   - Terraform auto-reads TF_VAR_<name> into var.<name>
+    #   - deploy_tasks.py reads the SF_* names from os.environ
+    env:
+      ARM_ACCESS_KEY: ${{ secrets.AZ_STA_ACCESS_KEY }}
+
+      SF_ORGANIZATION_NAME: IVUTLPR
+      SF_ACCOUNT_NAME: ${{ secrets.SF_ACCOUNT_NAME }}
+      SF_USERNAME: ${{ secrets.SF_USERNAME }}
+      SF_PRIVATE_KEY: ${{ secrets.SF_PRIVATE_KEY }}
+      SF_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SF_PRIVATE_KEY_PASSPHRASE }}
+      SF_ENV: ${{ vars.SF_ENV }}
+      SF_ROLE: ${{ vars.SF_ROLE }}
+      SF_WAREHOUSE: ${{ vars.SF_WAREHOUSE }}
+
+      TF_VAR_SF_ACCOUNT_NAME: ${{ secrets.SF_ACCOUNT_NAME }}
+      TF_VAR_SF_USERNAME: ${{ secrets.SF_USERNAME }}
+      TF_VAR_SF_PRIVATE_KEY: ${{ secrets.SF_PRIVATE_KEY }}
+      TF_VAR_SF_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SF_PRIVATE_KEY_PASSPHRASE }}
+      TF_VAR_SF_ENV: ${{ vars.SF_ENV }}
+      TF_VAR_SF_ROLE: ${{ vars.SF_ROLE }}
+      TF_VAR_SF_WAREHOUSE: ${{ vars.SF_WAREHOUSE }}
+
     steps:
       - uses: actions/checkout@v4
-
-      - name: Resolve environment
-        id: env
-        run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "sf_env=PROD"        >> $GITHUB_OUTPUT
-            echo "sf_account=PROD_ACCOUNT_NAME" >> $GITHUB_OUTPUT
-            echo "sf_role=PROD_SVC"   >> $GITHUB_OUTPUT
-            echo "sf_warehouse=PROD_WH" >> $GITHUB_OUTPUT
-          elif [[ "${{ github.ref }}" == "refs/heads/qa" ]]; then
-            echo "sf_env=QA"          >> $GITHUB_OUTPUT
-            echo "sf_account=QA_ACCOUNT_NAME"   >> $GITHUB_OUTPUT
-            echo "sf_role=QA_SVC"     >> $GITHUB_OUTPUT
-            echo "sf_warehouse=QA_WH" >> $GITHUB_OUTPUT
-          else
-            echo "sf_env=DEV"         >> $GITHUB_OUTPUT
-            echo "sf_account=DEV_ACCOUNT_NAME"  >> $GITHUB_OUTPUT
-            echo "sf_role=DEV_SVC"    >> $GITHUB_OUTPUT
-            echo "sf_warehouse=DEV_WH" >> $GITHUB_OUTPUT
-          fi
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        run: terraform init
-        env:
-          ARM_ACCESS_KEY: ${{ secrets.AZ_STA_ACCESS_KEY }}
+        # Env-scoped state so each environment (branch) has isolated object state.
+        run: terraform init -backend-config="key=snowflake/objects/${SF_ENV}/terraform.tfstate"
 
       - name: Terraform Plan
-        run: |
-          terraform plan \
-            -var="SF_ACCOUNT_NAME=${{ steps.env.outputs.sf_account }}" \
-            -var="SF_USERNAME=${{ secrets.SF_USERNAME }}" \
-            -var="SF_PRIVATE_KEY=${{ secrets.SF_PRIVATE_KEY }}" \
-            -var="SF_PRIVATE_KEY_PASSPHRASE=${{ secrets.SF_PRIVATE_KEY_PASSPHRASE }}" \
-            -var="SF_ROLE=${{ steps.env.outputs.sf_role }}" \
-            -var="SF_WAREHOUSE=${{ steps.env.outputs.sf_warehouse }}" \
-            -var="SF_ENV=${{ steps.env.outputs.sf_env }}"
-        env:
-          ARM_ACCESS_KEY: ${{ secrets.AZ_STA_ACCESS_KEY }}
+        run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        run: |
-          terraform apply -auto-approve \
-            -var="SF_ACCOUNT_NAME=${{ steps.env.outputs.sf_account }}" \
-            -var="SF_USERNAME=${{ secrets.SF_USERNAME }}" \
-            -var="SF_PRIVATE_KEY=${{ secrets.SF_PRIVATE_KEY }}" \
-            -var="SF_PRIVATE_KEY_PASSPHRASE=${{ secrets.SF_PRIVATE_KEY_PASSPHRASE }}" \
-            -var="SF_ROLE=${{ steps.env.outputs.sf_role }}" \
-            -var="SF_WAREHOUSE=${{ steps.env.outputs.sf_warehouse }}" \
-            -var="SF_ENV=${{ steps.env.outputs.sf_env }}"
-        env:
-          ARM_ACCESS_KEY: ${{ secrets.AZ_STA_ACCESS_KEY }}
+        run: terraform apply -auto-approve tfplan
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
       - name: Deploy Tasks
         run: |
           pip install -r requirements.txt
           python deploy_tasks.py
-        env:
-          SF_ORGANIZATION_NAME: pahilwanacademy
-          SF_ACCOUNT_NAME:      ${{ steps.env.outputs.sf_account }}
-          SF_USERNAME:          ${{ secrets.SF_USERNAME }}
-          SF_PRIVATE_KEY:       ${{ secrets.SF_PRIVATE_KEY }}
-          SF_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SF_PRIVATE_KEY_PASSPHRASE }}
-          SF_ROLE:              ${{ steps.env.outputs.sf_role }}
-          SF_WAREHOUSE:         ${{ steps.env.outputs.sf_warehouse }}
-          SF_ENV:               ${{ steps.env.outputs.sf_env }}
