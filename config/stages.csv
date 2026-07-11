@@ -1,0 +1,5 @@
+key,name,database,schema,stage_type,url,storage_integration,comment,is_active
+dev_db__raw__azure_stage,AZURE_RAW_STAGE,DEV_DB,RAW,EXTERNAL,azure://snowopssa.blob.core.windows.net/raw/,AZURE_BLOB_INTEGRATION,External stage for raw data ingestion from Azure Blob,true
+dev_db__raw__internal_stage,INTERNAL_RAW_STAGE,DEV_DB,RAW,INTERNAL,,,Internal stage for manual file uploads to RAW,true
+qa_db__raw__azure_stage,AZURE_RAW_STAGE,QA_DB,RAW,EXTERNAL,azure://snowopssa.blob.core.windows.net/raw/,AZURE_BLOB_INTEGRATION,External stage for raw data ingestion from Azure Blob (QA),true
+prod_db__raw__azure_stage,AZURE_RAW_STAGE,PROD_DB,RAW,EXTERNAL,azure://snowopssa.blob.core.windows.net/raw/,AZURE_BLOB_INTEGRATION,External stage for raw data ingestion from Azure Blob (PROD),true

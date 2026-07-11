@@ -1,0 +1,109 @@
+{
+  "user_roles": {
+    "dev_akash_developer": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "DEV_DEVELOPER",
+      "is_active": true
+    },
+    "dev_pipeline_svc": {
+      "username": "PIPELINE_SVC",
+      "role_name": "DEV_SVC",
+      "is_active": true
+    },
+    "dev_analyst_reader": {
+      "username": "ANALYST_USER",
+      "role_name": "DEV_READER",
+      "is_active": true
+    },
+    "qa_akash_developer": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "QA_DEVELOPER",
+      "is_active": true
+    },
+    "qa_pipeline_svc": {
+      "username": "PIPELINE_SVC",
+      "role_name": "QA_SVC",
+      "is_active": true
+    },
+    "prod_akash_reader": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "PROD_READER",
+      "is_active": true
+    },
+    "prod_pipeline_svc": {
+      "username": "PIPELINE_SVC",
+      "role_name": "PROD_SVC",
+      "is_active": true
+    },
+    "master_reader_analyst": {
+      "username": "ANALYST_USER",
+      "role_name": "MASTER_READER",
+      "is_active": true
+    },
+    "akash_dev_admin": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "DEV_ADMIN",
+      "is_active": true
+    },
+    "akash_dev_reader": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "DEV_READER",
+      "is_active": true
+    },
+    "akash_dev_svc": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "DEV_SVC",
+      "is_active": true
+    },
+    "akash_qa_admin": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "QA_ADMIN",
+      "is_active": true
+    },
+    "akash_qa_reader": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "QA_READER",
+      "is_active": true
+    },
+    "akash_qa_svc": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "QA_SVC",
+      "is_active": true
+    },
+    "akash_prod_admin": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "PROD_ADMIN",
+      "is_active": true
+    },
+    "akash_prod_developer": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "PROD_DEVELOPER",
+      "is_active": true
+    },
+    "akash_prod_svc": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "PROD_SVC",
+      "is_active": true
+    },
+    "akash_master_reader": {
+      "username": "AKASH_PAHILWAN",
+      "role_name": "MASTER_READER",
+      "is_active": true
+    },
+    "deployer_dev_developer": {
+      "username": "TF_DEPLOYER",
+      "role_name": "DEV_DEVELOPER",
+      "is_active": true
+    },
+    "deployer_qa_developer": {
+      "username": "TF_DEPLOYER",
+      "role_name": "QA_DEVELOPER",
+      "is_active": true
+    },
+    "deployer_prod_developer": {
+      "username": "TF_DEPLOYER",
+      "role_name": "PROD_DEVELOPER",
+      "is_active": true
+    }
+  }
+}

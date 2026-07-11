@@ -1,0 +1,13 @@
+key,name,comment,database,warehouse,grant_template,schemas,inherits_from,is_active
+dev_admin,DEV_ADMIN,Admin for DEV,DEV_DB,DEV_WH,ADMIN,,DEV_DEVELOPER,true
+dev_developer,DEV_DEVELOPER,Developer for DEV,DEV_DB,DEV_WH,DEVELOPER,RAW|STAGING|ITG|EDW|CNS,DEV_READER,true
+dev_reader,DEV_READER,Read-only all schemas in DEV,DEV_DB,DEV_WH,READER,RAW|STAGING|ITG|EDW|CNS,,true
+dev_svc,DEV_SVC,Pipeline SVC for DEV,DEV_DB,DEV_WH,SVC,RAW|STAGING|ITG|EDW|CNS,,true
+qa_admin,QA_ADMIN,Admin for QA,QA_DB,QA_WH,ADMIN,,QA_DEVELOPER,true
+qa_developer,QA_DEVELOPER,Developer for QA,QA_DB,QA_WH,DEVELOPER,RAW|STAGING|ITG|EDW|CNS,QA_READER,true
+qa_reader,QA_READER,Read-only all schemas in QA,QA_DB,QA_WH,READER,RAW|STAGING|ITG|EDW|CNS,,true
+qa_svc,QA_SVC,Pipeline SVC for QA,QA_DB,QA_WH,SVC,RAW|STAGING|ITG|EDW|CNS,,true
+prod_admin,PROD_ADMIN,Admin for PROD,PROD_DB,PROD_WH,ADMIN,,PROD_DEVELOPER,true
+prod_developer,PROD_DEVELOPER,Developer for PROD,PROD_DB,PROD_WH,DEVELOPER,RAW|STAGING|ITG|EDW|CNS,PROD_READER,true
+prod_reader,PROD_READER,Read-only all schemas in PROD,PROD_DB,PROD_WH,READER,RAW|STAGING|ITG|EDW|CNS,,true
+prod_svc,PROD_SVC,Pipeline SVC for PROD,PROD_DB,PROD_WH,SVC,RAW|STAGING|ITG|EDW|CNS,,true

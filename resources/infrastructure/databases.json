@@ -1,0 +1,40 @@
+{
+  "databases": {
+    "dev_db": {
+      "name": "DEV_DB",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "comment": "Development database",
+      "is_active": true
+    },
+    "qa_db": {
+      "name": "QA_DB",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "comment": "QA database",
+      "is_active": true
+    },
+    "prod_db": {
+      "name": "PROD_DB",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "comment": "Production database",
+      "is_active": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+key,name,provider,azure_tenant_id,allowed_locations,granted_to_roles,comment,is_active
+azure_blob_int,AZURE_BLOB_INTEGRATION,AZURE,bc42df1c-d40a-43c8-aebb-29fa238f332c,azure://snowopssa.blob.core.windows.net/raw/|azure://snowopssa.blob.core.windows.net/staging/,DEV_DEVELOPER|DEV_SVC|QA_DEVELOPER|QA_SVC|PROD_DEVELOPER|PROD_SVC,Azure Blob Storage integration for raw data ingestion,true

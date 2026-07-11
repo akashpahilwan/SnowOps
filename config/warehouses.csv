@@ -1,0 +1,4 @@
+key,name,size,auto_suspend,comment,is_active
+dev_wh,DEV_WH,X-SMALL,60,Development warehouse,true
+qa_wh,QA_WH,X-SMALL,60,QA warehouse,true
+prod_wh,PROD_WH,SMALL,300,Production warehouse,true

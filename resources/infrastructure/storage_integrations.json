@@ -1,0 +1,23 @@
+{
+  "storage_integrations": {
+    "azure_blob_int": {
+      "name": "AZURE_BLOB_INTEGRATION",
+      "provider": "AZURE",
+      "azure_tenant_id": "bc42df1c-d40a-43c8-aebb-29fa238f332c",
+      "allowed_locations": [
+        "azure://snowopssa.blob.core.windows.net/raw/",
+        "azure://snowopssa.blob.core.windows.net/staging/"
+      ],
+      "granted_to_roles": [
+        "DEV_DEVELOPER",
+        "DEV_SVC",
+        "QA_DEVELOPER",
+        "QA_SVC",
+        "PROD_DEVELOPER",
+        "PROD_SVC"
+      ],
+      "comment": "Azure Blob Storage integration for raw data ingestion",
+      "is_active": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "table_config": {
+    "primary_key": ["EMPID"]
+  },
+  "columns": [
+    { "name": "EMPID",            "type": "VARCHAR(50)",    "nullable": false },
+    { "name": "FULL_NAME",        "type": "VARCHAR(200)",   "nullable": true },
+    { "name": "EMAIL_MASKED",     "type": "VARCHAR(200)",   "nullable": true },
+    { "name": "DEPARTMENT",       "type": "VARCHAR(100)",   "nullable": true },
+    { "name": "DEPARTMENT_GROUP", "type": "VARCHAR(100)",   "nullable": true },
+    { "name": "JOBTITLE",         "type": "VARCHAR(100)",   "nullable": true },
+    { "name": "SALARY_BAND",      "type": "VARCHAR(20)",    "nullable": true },
+    { "name": "TENURE_YEARS",     "type": "NUMBER(5,2)",    "nullable": true },
+    { "name": "IS_ACTIVE",        "type": "BOOLEAN",        "nullable": false, "default": { "constant": "TRUE" } },
+    {
+      "name": "TRANSFORMED_AT",
+      "type": "TIMESTAMP_NTZ",
+      "nullable": false,
+      "default": { "expression": "CURRENT_TIMESTAMP()" }
+    }
+  ]
+}

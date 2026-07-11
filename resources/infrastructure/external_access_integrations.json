@@ -1,0 +1,40 @@
+{
+  "external_access_integrations": {
+    "dev_openai_access_int": {
+      "name": "DEV_OPENAI_ACCESS_INTEGRATION",
+      "allowed_network_rules": [
+        "DEV_DB.RAW.OPENAI_NETWORK_RULE"
+      ],
+      "granted_to_roles": [
+        "DEV_DEVELOPER",
+        "DEV_SVC"
+      ],
+      "comment": "External access for OpenAI API (needs a paid/non-trial account)",
+      "is_active": false
+    },
+    "qa_openai_access_int": {
+      "name": "QA_OPENAI_ACCESS_INTEGRATION",
+      "allowed_network_rules": [
+        "QA_DB.RAW.OPENAI_NETWORK_RULE"
+      ],
+      "granted_to_roles": [
+        "QA_DEVELOPER",
+        "QA_SVC"
+      ],
+      "comment": "External access for OpenAI API (needs a paid/non-trial account)",
+      "is_active": false
+    },
+    "prod_openai_access_int": {
+      "name": "PROD_OPENAI_ACCESS_INTEGRATION",
+      "allowed_network_rules": [
+        "PROD_DB.RAW.OPENAI_NETWORK_RULE"
+      ],
+      "granted_to_roles": [
+        "PROD_DEVELOPER",
+        "PROD_SVC"
+      ],
+      "comment": "External access for OpenAI API (needs a paid/non-trial account)",
+      "is_active": false
+    }
+  }
+}

@@ -1,13 +1,40 @@
 {
   "views": {
-    "dev_db__analytics__vw_employee_summary": {
+    "dev_db__itg__vw_active_employees": {
       "database": "DEV_DB",
-      "schema": "ANALYTICS",
+      "schema": "ITG",
+      "name": "VW_ACTIVE_EMPLOYEES",
+      "schema_path": "dev_db__itg__vw_active_employees.sql",
+      "is_secure": false,
+      "is_active": true
+    },
+    "dev_db__edw__vw_payroll_summary": {
+      "database": "DEV_DB",
+      "schema": "EDW",
+      "name": "VW_PAYROLL_SUMMARY",
+      "schema_path": "dev_db__edw__vw_payroll_summary.sql",
+      "is_secure": false,
+      "is_active": true
+    },
+    "dev_db__cns__vw_employee_summary": {
+      "database": "DEV_DB",
+      "schema": "CNS",
       "name": "VW_EMPLOYEE_SUMMARY",
-      "schema_path": "dev_db__analytics__vw_employee_summary.sql",
+      "schema_path": "dev_db__cns__vw_employee_summary.sql",
       "is_secure": false,
       "is_active": true
     }
   },
-  "m_views": {}
+  "m_views": {
+    "dev_db__edw__mv_dept_headcount": {
+      "database": "DEV_DB",
+      "schema": "EDW",
+      "name": "MV_DEPT_HEADCOUNT",
+      "schema_path": "dev_db__edw__mv_dept_headcount.sql",
+      "comment": "Pre-aggregated department headcount — refreshed on DIM_EMPLOYEES change",
+      "or_replace": true,
+      "is_secure": false,
+      "is_active": true
+    }
+  }
 }

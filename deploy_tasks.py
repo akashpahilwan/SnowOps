@@ -68,6 +68,8 @@ def connect(env: dict):
 
 def deploy(env: dict):
     sf_env    = env.get("SF_ENV", "DEV").lower()
+    env_db    = f"{sf_env.upper()}_DB"                            # target DB derived from SF_ENV
+    env_wh    = env.get("SF_WAREHOUSE") or f"{sf_env.upper()}_WH"
     tasks_raw = json.loads(apply_vars(TASKS_JSON.read_text(), env))
     tasks     = {k: v for k, v in tasks_raw["tasks"].items() if v.get("is_active", False)}
 
@@ -79,11 +81,11 @@ def deploy(env: dict):
 
     for key in ordered:
         t        = tasks[key]
-        db       = apply_vars(t["database"], env)
+        db       = apply_vars(t["database"], env).replace("DEV_DB", env_db)
         schema   = apply_vars(t["schema"], env)
         name     = t["name"]
-        wh       = apply_vars(t.get("warehouse", env.get("SF_WAREHOUSE", "")), env)
-        sql_body = apply_vars((TASKS_DIR / t["path"]).read_text(), env)
+        wh       = apply_vars(t.get("warehouse", env.get("SF_WAREHOUSE", "")), env).replace("DEV_WH", env_wh)
+        sql_body = apply_vars((TASKS_DIR / t["path"]).read_text(), env).replace("DEV_DB", env_db)
         fqn      = f"{db}.{schema}.{name}"
 
         schedule_clause = (
@@ -92,7 +94,7 @@ def deploy(env: dict):
         )
         wh_clause = f"WAREHOUSE = {wh}" if wh else "USER_TASK_MANAGED_INITIAL_WAREHOUSE_SIZE = 'XSMALL'"
 
-        print(f"  → {fqn}")
+        print(f"  -> {fqn}")
         cur.execute(f"ALTER TASK IF EXISTS {fqn} SUSPEND")
         cur.execute(f"DROP TASK IF EXISTS {fqn}")
         cur.execute(f"""

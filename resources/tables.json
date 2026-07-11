@@ -9,12 +9,39 @@
       "change_tracking": false,
       "is_active": true
     },
-    "dev_db__analytics__dim_employees": {
+    "dev_db__staging__employees": {
       "database": "DEV_DB",
-      "schema": "ANALYTICS",
+      "schema": "STAGING",
+      "name": "EMPLOYEES",
+      "schema_path": "dev_db__staging__employees.json",
+      "comment": "Cleansed and deduped employee records",
+      "change_tracking": false,
+      "is_active": true
+    },
+    "dev_db__itg__employees": {
+      "database": "DEV_DB",
+      "schema": "ITG",
+      "name": "EMPLOYEES",
+      "schema_path": "dev_db__itg__employees.json",
+      "comment": "Conformed employee records with derived fields",
+      "change_tracking": false,
+      "is_active": true
+    },
+    "dev_db__edw__dim_employees": {
+      "database": "DEV_DB",
+      "schema": "EDW",
       "name": "DIM_EMPLOYEES",
-      "schema_path": "dev_db__analytics__dim_employees.json",
-      "comment": "Employee dimension table",
+      "schema_path": "dev_db__edw__dim_employees.json",
+      "comment": "Employee dimension table for star schema",
+      "change_tracking": false,
+      "is_active": true
+    },
+    "dev_db__edw__fact_payroll": {
+      "database": "DEV_DB",
+      "schema": "EDW",
+      "name": "FACT_PAYROLL",
+      "schema_path": "dev_db__edw__fact_payroll.json",
+      "comment": "Payroll fact table — one row per employee per pay period",
       "change_tracking": false,
       "is_active": true
     }

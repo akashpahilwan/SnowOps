@@ -1,0 +1,25 @@
+{
+  "warehouses": {
+    "dev_wh": {
+      "name": "DEV_WH",
+      "size": "X-SMALL",
+      "auto_suspend": 60,
+      "comment": "Development warehouse",
+      "is_active": true
+    },
+    "qa_wh": {
+      "name": "QA_WH",
+      "size": "X-SMALL",
+      "auto_suspend": 60,
+      "comment": "QA warehouse",
+      "is_active": true
+    },
+    "prod_wh": {
+      "name": "PROD_WH",
+      "size": "SMALL",
+      "auto_suspend": 300,
+      "comment": "Production warehouse",
+      "is_active": true
+    }
+  }
+}

@@ -4,16 +4,27 @@
       "database": "DEV_DB",
       "schema": "RAW",
       "name": "LOAD_EMPLOYEES",
-      "schema_path": "dev_db__raw__load_employees.sql",
       "language": "SQL",
-      "comment": "Loads employees from staging into RAW schema",
       "return_type": "VARCHAR",
       "execute_as": "CALLER",
-      "packages": [],
-      "runtime_version": "3.8",
-      "handler": "",
+      "comment": "Merge raw employee records from stage into RAW.EMPLOYEES",
+      "schema_path": "dev_db__raw__load_employees.sql",
       "arguments": [
-        { "name": "LOAD_DATE", "type": "DATE" }
+        { "name": "run_date", "type": "DATE" }
+      ],
+      "is_active": true
+    },
+    "dev_db__staging__transform_employees": {
+      "database": "DEV_DB",
+      "schema": "STAGING",
+      "name": "TRANSFORM_EMPLOYEES",
+      "language": "SQL",
+      "return_type": "VARCHAR",
+      "execute_as": "CALLER",
+      "comment": "Cleanse and merge RAW employees into STAGING",
+      "schema_path": "dev_db__staging__transform_employees.sql",
+      "arguments": [
+        { "name": "run_date", "type": "DATE" }
       ],
       "is_active": true
     }

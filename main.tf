@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     snowflake = {
-      source  = "Snowflake-Labs/snowflake"
-      version = "~> 0.99"
+      source  = "snowflakedb/snowflake"
+      version = "~> 2.18"
     }
   }
 }
@@ -16,6 +16,18 @@ provider "snowflake" {
   private_key_passphrase = var.SF_PRIVATE_KEY_PASSPHRASE
   role                   = var.SF_ROLE
   warehouse              = var.SF_WAREHOUSE
+
+  # Several v2 resources are still gated behind preview flags in ~> 2.18.
+  preview_features_enabled = [
+    "snowflake_table_resource",
+    "snowflake_table_constraint_resource",
+    "snowflake_materialized_view_resource",
+    "snowflake_procedure_sql_resource",
+    "snowflake_procedure_python_resource",
+    "snowflake_function_python_resource",
+    "snowflake_function_sql_resource",
+    "snowflake_stage_resource",
+  ]
 }
 
 # ── Tables ────────────────────────────────────────────────────────────────────
@@ -78,8 +90,10 @@ resource "snowflake_view" "view" {
   schema     = each.value["schema"]
   name       = each.value["name"]
   is_secure  = each.value["is_secure"]
-  statement  = file("${path.cwd}/resources/views/view/${each.value["schema_path"]}")
-  depends_on = [snowflake_table.table]
+  statement  = replace(file("${path.cwd}/resources/views/view/${each.value["schema_path"]}"), "DEV_DB", local.env_db)
+  # Views may reference UDFs (e.g. VW_ACTIVE_EMPLOYEES uses UDF_MASK_EMAIL),
+  # so they must be created after functions as well as tables.
+  depends_on = [snowflake_table.table, snowflake_function_python.function, snowflake_function_sql.function]
 }
 
 resource "snowflake_materialized_view" "view" {
@@ -91,54 +105,115 @@ resource "snowflake_materialized_view" "view" {
   comment    = each.value["comment"]
   or_replace = each.value["or_replace"]
   is_secure  = each.value["is_secure"]
-  statement  = file("${path.cwd}/resources/views/materialized/${each.value["schema_path"]}")
+  statement  = replace(file("${path.cwd}/resources/views/materialized/${each.value["schema_path"]}"), "DEV_DB", local.env_db)
+  depends_on = [snowflake_table.table]
 }
 
-# ── Stored Procedures ─────────────────────────────────────────────────────────
+# ── Stored Procedures (SQL) ───────────────────────────────────────────────────
 
-resource "snowflake_procedure" "proc" {
-  for_each        = local.procedures_map
-  name            = each.value["name"]
-  database        = each.value["database"]
-  schema          = each.value["schema"]
-  language        = each.value["language"]
-  comment         = each.value["comment"]
-  return_type     = each.value["return_type"]
-  execute_as      = each.value["execute_as"]
-  packages        = each.value["packages"]
-  runtime_version = each.value["runtime_version"]
-  handler         = each.value["handler"]
-  statement       = file("${path.cwd}/resources/procedures/${each.value["schema_path"]}")
+resource "snowflake_procedure_sql" "proc" {
+  for_each             = { for k, v in local.procedures_map : k => v if v["language"] == "SQL" }
+  database             = each.value["database"]
+  schema               = each.value["schema"]
+  name                 = each.value["name"]
+  comment              = each.value["comment"]
+  return_type          = each.value["return_type"]
+  execute_as           = each.value["execute_as"]
+  procedure_definition = replace(file("${path.cwd}/resources/procedures/${each.value["schema_path"]}"), "DEV_DB", local.env_db)
 
   dynamic "arguments" {
     for_each = lookup(each.value, "arguments", [])
     content {
-      name = arguments.value["name"]
-      type = arguments.value["type"]
+      arg_name      = arguments.value["name"]
+      arg_data_type = arguments.value["type"]
     }
   }
 }
 
-# ── Functions ─────────────────────────────────────────────────────────────────
+# ── Stored Procedures (Python) ────────────────────────────────────────────────
 
-resource "snowflake_function" "function" {
-  for_each        = local.p_function_map
-  name            = each.value["name"]
-  database        = each.value["database"]
-  schema          = each.value["schema"]
-  comment         = each.value["comment"]
-  return_type     = each.value["return_type"]
-  language        = each.value["language"]
-  runtime_version = each.value["runtime_version"]
-  handler         = each.value["handler"]
-  packages        = each.value["packages"]
-  statement       = file("${path.cwd}/resources/functions/${each.value["schema_path"]}")
+resource "snowflake_procedure_python" "proc" {
+  for_each             = { for k, v in local.procedures_map : k => v if v["language"] == "PYTHON" }
+  database             = each.value["database"]
+  schema               = each.value["schema"]
+  name                 = each.value["name"]
+  comment              = each.value["comment"]
+  return_type          = each.value["return_type"]
+  execute_as           = each.value["execute_as"]
+  runtime_version      = each.value["runtime_version"]
+  snowpark_package     = lookup(each.value, "snowpark_package", "1.9.0")
+  packages             = each.value["packages"]
+  handler              = each.value["handler"]
+  procedure_definition = replace(file("${path.cwd}/resources/procedures/${each.value["schema_path"]}"), "DEV_DB", local.env_db)
 
   dynamic "arguments" {
     for_each = lookup(each.value, "arguments", [])
     content {
-      name = arguments.value["name"]
-      type = arguments.value["type"]
+      arg_name      = arguments.value["name"]
+      arg_data_type = arguments.value["type"]
+    }
+  }
+}
+
+# ── Functions (Python UDFs/UDTFs) ─────────────────────────────────────────────
+
+resource "snowflake_function_python" "function" {
+  for_each            = { for k, v in local.p_function_map : k => v if v["language"] == "PYTHON" }
+  database            = each.value["database"]
+  schema              = each.value["schema"]
+  name                = each.value["name"]
+  comment             = each.value["comment"]
+  return_type         = each.value["return_type"]
+  runtime_version     = each.value["runtime_version"]
+  handler             = each.value["handler"]
+  packages            = each.value["packages"]
+  function_definition = replace(file("${path.cwd}/resources/functions/${each.value["schema_path"]}"), "DEV_DB", local.env_db)
+
+  dynamic "arguments" {
+    for_each = lookup(each.value, "arguments", [])
+    content {
+      arg_name      = arguments.value["name"]
+      arg_data_type = arguments.value["type"]
+    }
+  }
+}
+
+# ── Stages ───────────────────────────────────────────────────────────────────
+
+resource "snowflake_stage" "external_stage" {
+  for_each            = { for k, v in local.stage_map : k => v if v["stage_type"] == "EXTERNAL" }
+  database            = each.value["database"]
+  schema              = each.value["schema"]
+  name                = each.value["name"]
+  url                 = each.value["url"]
+  storage_integration = each.value["storage_integration"]
+  comment             = each.value["comment"]
+}
+
+resource "snowflake_stage" "internal_stage" {
+  for_each = { for k, v in local.stage_map : k => v if v["stage_type"] == "INTERNAL" }
+  database = each.value["database"]
+  schema   = each.value["schema"]
+  name     = each.value["name"]
+  comment  = each.value["comment"]
+}
+
+# ── Functions (SQL UDFs) ──────────────────────────────────────────────────────
+
+resource "snowflake_function_sql" "function" {
+  for_each            = { for k, v in local.p_function_map : k => v if v["language"] == "SQL" }
+  database            = each.value["database"]
+  schema              = each.value["schema"]
+  name                = each.value["name"]
+  comment             = each.value["comment"]
+  return_type         = each.value["return_type"]
+  function_definition = replace(file("${path.cwd}/resources/functions/${each.value["schema_path"]}"), "DEV_DB", local.env_db)
+
+  dynamic "arguments" {
+    for_each = lookup(each.value, "arguments", [])
+    content {
+      arg_name      = arguments.value["name"]
+      arg_data_type = arguments.value["type"]
     }
   }
 }

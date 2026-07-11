@@ -1,0 +1,40 @@
+{
+  "network_rules": {
+    "dev_openai_rule": {
+      "name": "OPENAI_NETWORK_RULE",
+      "database": "DEV_DB",
+      "schema": "RAW",
+      "type": "HOST_PORT",
+      "mode": "EGRESS",
+      "value_list": [
+        "api.openai.com:443"
+      ],
+      "comment": "Outbound access to OpenAI API from DEV Python UDFs",
+      "is_active": true
+    },
+    "qa_openai_rule": {
+      "name": "OPENAI_NETWORK_RULE",
+      "database": "QA_DB",
+      "schema": "RAW",
+      "type": "HOST_PORT",
+      "mode": "EGRESS",
+      "value_list": [
+        "api.openai.com:443"
+      ],
+      "comment": "Outbound access to OpenAI API from QA Python UDFs",
+      "is_active": true
+    },
+    "prod_openai_rule": {
+      "name": "OPENAI_NETWORK_RULE",
+      "database": "PROD_DB",
+      "schema": "RAW",
+      "type": "HOST_PORT",
+      "mode": "EGRESS",
+      "value_list": [
+        "api.openai.com:443"
+      ],
+      "comment": "Outbound access to OpenAI API from PROD Python UDFs",
+      "is_active": true
+    }
+  }
+}

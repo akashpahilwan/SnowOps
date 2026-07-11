@@ -1,0 +1,20 @@
+{
+  "table_config": {
+    "primary_key": ["PAYROLL_ID"]
+  },
+  "columns": [
+    { "name": "PAYROLL_ID",   "type": "VARCHAR(50)",    "nullable": false },
+    { "name": "EMPID",        "type": "VARCHAR(50)",    "nullable": false },
+    { "name": "PAY_PERIOD",   "type": "DATE",           "nullable": false },
+    { "name": "GROSS_PAY",    "type": "NUMBER(12,2)",   "nullable": true },
+    { "name": "NET_PAY",      "type": "NUMBER(12,2)",   "nullable": true },
+    { "name": "TAX_AMOUNT",   "type": "NUMBER(12,2)",   "nullable": true },
+    { "name": "DEPARTMENT",   "type": "VARCHAR(100)",   "nullable": true },
+    {
+      "name": "CREATED_AT",
+      "type": "TIMESTAMP_NTZ",
+      "nullable": false,
+      "default": { "expression": "CURRENT_TIMESTAMP()" }
+    }
+  ]
+}

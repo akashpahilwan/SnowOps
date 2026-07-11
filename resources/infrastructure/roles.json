@@ -1,0 +1,190 @@
+{
+  "roles": {
+    "dev_admin": {
+      "name": "DEV_ADMIN",
+      "comment": "Admin for DEV",
+      "database": "DEV_DB",
+      "warehouse": "DEV_WH",
+      "grant_template": "ADMIN",
+      "schemas": [],
+      "inherits_from": [
+        "DEV_DEVELOPER"
+      ],
+      "is_active": true
+    },
+    "dev_developer": {
+      "name": "DEV_DEVELOPER",
+      "comment": "Developer for DEV",
+      "database": "DEV_DB",
+      "warehouse": "DEV_WH",
+      "grant_template": "DEVELOPER",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [
+        "DEV_READER"
+      ],
+      "is_active": true
+    },
+    "dev_reader": {
+      "name": "DEV_READER",
+      "comment": "Read-only all schemas in DEV",
+      "database": "DEV_DB",
+      "warehouse": "DEV_WH",
+      "grant_template": "READER",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [],
+      "is_active": true
+    },
+    "dev_svc": {
+      "name": "DEV_SVC",
+      "comment": "Pipeline SVC for DEV",
+      "database": "DEV_DB",
+      "warehouse": "DEV_WH",
+      "grant_template": "SVC",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [],
+      "is_active": true
+    },
+    "qa_admin": {
+      "name": "QA_ADMIN",
+      "comment": "Admin for QA",
+      "database": "QA_DB",
+      "warehouse": "QA_WH",
+      "grant_template": "ADMIN",
+      "schemas": [],
+      "inherits_from": [
+        "QA_DEVELOPER"
+      ],
+      "is_active": true
+    },
+    "qa_developer": {
+      "name": "QA_DEVELOPER",
+      "comment": "Developer for QA",
+      "database": "QA_DB",
+      "warehouse": "QA_WH",
+      "grant_template": "DEVELOPER",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [
+        "QA_READER"
+      ],
+      "is_active": true
+    },
+    "qa_reader": {
+      "name": "QA_READER",
+      "comment": "Read-only all schemas in QA",
+      "database": "QA_DB",
+      "warehouse": "QA_WH",
+      "grant_template": "READER",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [],
+      "is_active": true
+    },
+    "qa_svc": {
+      "name": "QA_SVC",
+      "comment": "Pipeline SVC for QA",
+      "database": "QA_DB",
+      "warehouse": "QA_WH",
+      "grant_template": "SVC",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [],
+      "is_active": true
+    },
+    "prod_admin": {
+      "name": "PROD_ADMIN",
+      "comment": "Admin for PROD",
+      "database": "PROD_DB",
+      "warehouse": "PROD_WH",
+      "grant_template": "ADMIN",
+      "schemas": [],
+      "inherits_from": [
+        "PROD_DEVELOPER"
+      ],
+      "is_active": true
+    },
+    "prod_developer": {
+      "name": "PROD_DEVELOPER",
+      "comment": "Developer for PROD",
+      "database": "PROD_DB",
+      "warehouse": "PROD_WH",
+      "grant_template": "DEVELOPER",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [
+        "PROD_READER"
+      ],
+      "is_active": true
+    },
+    "prod_reader": {
+      "name": "PROD_READER",
+      "comment": "Read-only all schemas in PROD",
+      "database": "PROD_DB",
+      "warehouse": "PROD_WH",
+      "grant_template": "READER",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [],
+      "is_active": true
+    },
+    "prod_svc": {
+      "name": "PROD_SVC",
+      "comment": "Pipeline SVC for PROD",
+      "database": "PROD_DB",
+      "warehouse": "PROD_WH",
+      "grant_template": "SVC",
+      "schemas": [
+        "RAW",
+        "STAGING",
+        "ITG",
+        "EDW",
+        "CNS"
+      ],
+      "inherits_from": [],
+      "is_active": true
+    }
+  }
+}

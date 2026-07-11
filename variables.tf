@@ -1,7 +1,7 @@
 variable "SF_ORGANIZATION_NAME" {
   type      = string
   sensitive = false
-  default   = "pahilwanacademy"
+  default   = "IVUTLPR"
 }
 
 variable "SF_ACCOUNT_NAME" {

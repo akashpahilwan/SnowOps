@@ -1,0 +1,44 @@
+{
+  "stages": {
+    "dev_db__raw__azure_stage": {
+      "name": "AZURE_RAW_STAGE",
+      "database": "DEV_DB",
+      "schema": "RAW",
+      "stage_type": "EXTERNAL",
+      "url": "azure://snowopssa.blob.core.windows.net/raw/",
+      "storage_integration": "AZURE_BLOB_INTEGRATION",
+      "comment": "External stage for raw data ingestion from Azure Blob",
+      "is_active": true
+    },
+    "dev_db__raw__internal_stage": {
+      "name": "INTERNAL_RAW_STAGE",
+      "database": "DEV_DB",
+      "schema": "RAW",
+      "stage_type": "INTERNAL",
+      "url": "",
+      "storage_integration": "",
+      "comment": "Internal stage for manual file uploads to RAW",
+      "is_active": true
+    },
+    "qa_db__raw__azure_stage": {
+      "name": "AZURE_RAW_STAGE",
+      "database": "QA_DB",
+      "schema": "RAW",
+      "stage_type": "EXTERNAL",
+      "url": "azure://snowopssa.blob.core.windows.net/raw/",
+      "storage_integration": "AZURE_BLOB_INTEGRATION",
+      "comment": "External stage for raw data ingestion from Azure Blob (QA)",
+      "is_active": true
+    },
+    "prod_db__raw__azure_stage": {
+      "name": "AZURE_RAW_STAGE",
+      "database": "PROD_DB",
+      "schema": "RAW",
+      "stage_type": "EXTERNAL",
+      "url": "azure://snowopssa.blob.core.windows.net/raw/",
+      "storage_integration": "AZURE_BLOB_INTEGRATION",
+      "comment": "External stage for raw data ingestion from Azure Blob (PROD)",
+      "is_active": true
+    }
+  }
+}

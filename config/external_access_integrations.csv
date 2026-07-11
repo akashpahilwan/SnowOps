@@ -1,0 +1,4 @@
+key,name,allowed_network_rules,granted_to_roles,comment,is_active
+dev_openai_access_int,DEV_OPENAI_ACCESS_INTEGRATION,DEV_DB.RAW.OPENAI_NETWORK_RULE,DEV_DEVELOPER|DEV_SVC,External access for OpenAI API (needs a paid/non-trial account),false
+qa_openai_access_int,QA_OPENAI_ACCESS_INTEGRATION,QA_DB.RAW.OPENAI_NETWORK_RULE,QA_DEVELOPER|QA_SVC,External access for OpenAI API (needs a paid/non-trial account),false
+prod_openai_access_int,PROD_OPENAI_ACCESS_INTEGRATION,PROD_DB.RAW.OPENAI_NETWORK_RULE,PROD_DEVELOPER|PROD_SVC,External access for OpenAI API (needs a paid/non-trial account),false

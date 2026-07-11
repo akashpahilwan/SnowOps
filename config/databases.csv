@@ -1,0 +1,4 @@
+key,name,comment,is_active
+dev_db,DEV_DB,Development database,true
+qa_db,QA_DB,QA database,true
+prod_db,PROD_DB,Production database,true

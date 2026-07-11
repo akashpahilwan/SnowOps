@@ -1,0 +1,4 @@
+key,name,database,schema,type,mode,value_list,comment,is_active
+dev_openai_rule,OPENAI_NETWORK_RULE,DEV_DB,RAW,HOST_PORT,EGRESS,api.openai.com:443,Outbound access to OpenAI API from DEV Python UDFs,true
+qa_openai_rule,OPENAI_NETWORK_RULE,QA_DB,RAW,HOST_PORT,EGRESS,api.openai.com:443,Outbound access to OpenAI API from QA Python UDFs,true
+prod_openai_rule,OPENAI_NETWORK_RULE,PROD_DB,RAW,HOST_PORT,EGRESS,api.openai.com:443,Outbound access to OpenAI API from PROD Python UDFs,true
